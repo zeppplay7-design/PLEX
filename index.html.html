@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEPPPLAY - Panel plex</title>
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:30px;
+}
+
+.container{
+max-width:700px;
+margin:auto;
+background:#111827;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 30px rgba(0,0,0,0.5);
+}
+
+h1{
+text-align:center;
+margin-bottom:25px;
+font-size:32px;
+color:#60a5fa;
+}
+
+label{
+font-weight:bold;
+display:block;
+margin-top:15px;
+margin-bottom:5px;
+}
+
+input, select{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#1f2937;
+color:white;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:20px;
+border:none;
+border-radius:12px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.generate{
+background:#2563eb;
+color:white;
+}
+
+.generate:hover{
+background:#1d4ed8;
+}
+
+.copy{
+background:#10b981;
+color:white;
+}
+
+.copy:hover{
+background:#059669;
+}
+
+.resultado{
+margin-top:25px;
+background:#0b1220;
+padding:20px;
+border-radius:15px;
+white-space:pre-line;
+font-size:17px;
+line-height:1.8;
+border:1px solid #334155;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🎉 ZEPPPLAY - Panel plex</h1>
+
+<label>Usuario</label>
+<input type="text" id="usuario" placeholder="Ej: Jose123">
+
+<label>Contraseña</label>
+<input type="text" id="password" placeholder="Ej: 4035">
+
+<label>Plan contratado</label>
+<select id="plan">
+<option value="1">1 Mes</option>
+<option value="3">3 Meses</option>
+<option value="6">6 Meses</option>
+<option value="12">12 Meses</option>
+</select>
+
+<button class="generate" onclick="generarCliente()">GENERAR CLIENTE</button>
+<button class="copy" onclick="copiarInfo()">COPIAR INFORMACIÓN</button>
+
+<div class="resultado" id="resultado">
+Aquí aparecerá la información del cliente.
+</div>
+</div>
+
+<script>
+let textoGenerado = "";
+
+function formatearFecha(fecha){
+const dia = String(fecha.getDate()).padStart(2,'0');
+const mes = String(fecha.getMonth()+1).padStart(2,'0');
+const anio = fecha.getFullYear();
+return `${dia}/${mes}/${anio}`;
+}
+
+function generarCliente(){
+const usuario = document.getElementById('usuario').value;
+const password = document.getElementById('password').value;
+const plan = parseInt(document.getElementById('plan').value);
+
+if(usuario === '' || password === ''){
+alert('Completa usuario y contraseña');
+return;
+}
+
+const hoy = new Date();
+const caducidad = new Date();
+caducidad.setMonth(caducidad.getMonth() + plan);
+
+const fechaInicio = formatearFecha(hoy);
+const fechaFin = formatearFecha(caducidad);
+
+let textoPlan = '';
+
+if(plan === 1) textoPlan = '1 Mes';
+if(plan === 3) textoPlan = '3 Meses';
+if(plan === 6) textoPlan = '6 Meses';
+if(plan === 12) textoPlan = '1 Año';
+
+textoGenerado = `🎉 ¡Bienvenido a plex de Zeppplay!
+
+👤 Usuario: ${usuario}
+🔑 Contraseña: ${password}
+
+📅 Fecha de activación: ${fechaInicio}
+⏳ Plan contratado: ${textoPlan}
+📆 Fecha de caducidad: ${fechaFin}`;
+
+document.getElementById('resultado').innerText = textoGenerado;
+}
+
+function copiarInfo(){
+if(textoGenerado === ''){
+alert('Primero genera un cliente');
+return;
+}
+
+navigator.clipboard.writeText(textoGenerado)
+.then(() => {
+alert('Información copiada correctamente');
+})
+.catch(() => {
+alert('Error al copiar');
+});
+}
+</script>
+
+</body>
+</html>
